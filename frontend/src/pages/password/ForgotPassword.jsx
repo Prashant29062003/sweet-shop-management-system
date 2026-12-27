@@ -18,7 +18,7 @@ const ForgotPassword = () => {
 
   return (
     <Card className="max-w-md mx-auto mt-20 p-6">
-      <h3>Reset Password</h3>
+      <h3 className="text-lg font-bold text-foreground">Reset Password</h3>
       <form onSubmit={handleSubmit}>
         <Input
           label="Email Address"
@@ -27,7 +27,7 @@ const ForgotPassword = () => {
         />
         <Button className="w-full mt-4">Send Reset Link</Button>
       </form>
-      {msg && <p className="mt-2 text-sm text-amber-600">{msg}</p>}
+      {msg && <p className="mt-2 text-sm text-amber-600 dark:text-amber-400">{msg}</p>}
     </Card>
   );
 };

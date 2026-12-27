@@ -9,9 +9,9 @@ const NavLink = ({ to, children }) => {
       className={({ isActive }) =>
         `px-4 py-2 text-sm font-medium rounded-md transition-colors ${
           isActive
-            ? 'bg-amber-100 text-amber-800 shadow-sm'
-            : 'text-gray-600 hover:text-gray-900 hover:bg-gray-100'
-        }`}
+            ? 'bg-amber-100 text-amber-800 shadow-sm dark:bg-amber-900/30 dark:text-amber-400'
+            : 'text-gray-600 hover:text-gray-900 hover:bg-gray-100 dark:text-muted-foreground dark:hover:text-foreground dark:hover:bg-slate-800'
+        }`} 
     >
       {children}
     </RouterNavLink>

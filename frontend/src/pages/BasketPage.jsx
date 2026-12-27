@@ -49,7 +49,7 @@ const BasketPage = () => {
     return (
       <div className="flex flex-col items-center justify-center h-64">
         <span className="text-6xl mb-4">🛒</span>
-        <h2 className="text-xl font-semibold text-gray-600">
+        <h2 className="text-xl font-semibold text-muted-foreground">
           Your basket is empty
         </h2>
         <Button className="mt-4" onClick={() => navigate("/dashboard/sweets")}>
@@ -61,21 +61,21 @@ const BasketPage = () => {
 
   return (
     <div className="max-w-4xl mx-auto space-y-6">
-      <h2 className="text-2xl font-bold">Your Basket</h2>
-      <Card className="divide-y divide-gray-100">
+      <h2 className="text-2xl font-bold text-foreground">Your Basket</h2>
+      <Card className="divide-y divide-border">
         {cartItems.map((item) => (
           <div
             key={item._id}
             className="flex justify-between items-center p-4 border-b"
           >
             <div>
-              <h4 className="font-bold">{item.name}</h4>
-              <p className="text-sm text-gray-500">
+              <h4 className="font-bold text-foreground">{item.name}</h4>
+              <p className="text-sm text-muted-foreground">
                 ₹{item.price} x {item.quantity}
               </p>
             </div>
             <div className="flex items-center gap-4">
-              <span className="font-bold">₹{item.price * item.quantity}</span>
+              <span className="font-bold text-foreground">₹{item.price * item.quantity}</span>
               <Button
                 variant="danger"
                 size="sm"
@@ -84,7 +84,7 @@ const BasketPage = () => {
                 -
               </Button>
 
-              <span className="font-bold">{item.quantity}</span>
+              <span className="font-bold text-foreground">{item.quantity}</span>
 
               {/* Increment one by one */}
               <Button size="sm" onClick={() => addToCart(item)}>
@@ -101,13 +101,13 @@ const BasketPage = () => {
             </div>
           </div>
         ))}
-        <div className="p-4 flex justify-between items-center bg-gray-50">
-          <span className="text-xl font-bold">Total: ₹{totalAmount}</span>
+        <div className="p-4 flex justify-between items-center bg-secondary dark:bg-slate-800">
+          <span className="text-xl font-bold text-foreground">Total: ₹{totalAmount}</span>
           <Button
             variant="success"
             onClick={handleCheckout}
             disabled={isProcessing}
-            className="border-2 border-green-600 hover:bg-green-600 hover:text-white cursor-pointer"
+            className="border-2 border-green-600 hover:bg-green-600 hover:text-white cursor-pointer dark:border-green-500 dark:hover:bg-green-500"
           >
             {isProcessing ? (
               <div className="flex items-center gap-2 ">

@@ -128,16 +128,16 @@ const SweetsPage = () => {
           {Array.from({ length: 6 }).map((_, i) => (
             <div
               key={i}
-              className="bg-white rounded-lg border p-4 animate-pulse space-y-3"
+              className="bg-card border border-border rounded-lg p-4 animate-pulse space-y-3"
             >
-              <div className="h-40 bg-gray-200 rounded-md" />
-              <div className="h-4 bg-gray-200 rounded w-3/4" />
-              <div className="h-3 bg-gray-200 rounded w-1/2" />
-              <div className="h-8 bg-gray-200 rounded" />
+              <div className="h-40 bg-secondary dark:bg-slate-800 rounded-md" />
+              <div className="h-4 bg-secondary dark:bg-slate-800 rounded w-3/4" />
+              <div className="h-3 bg-secondary dark:bg-slate-800 rounded w-1/2" />
+              <div className="h-8 bg-secondary dark:bg-slate-800 rounded" />
             </div>
           ))}
         </div>
-        <p className="text-center text-gray-500">Loading sweets...</p>
+        <p className="text-center text-muted-foreground">Loading sweets...</p>
       </div>
     );
   }
@@ -145,7 +145,7 @@ const SweetsPage = () => {
   return (
     <div className="space-y-8">
       {canCreateSweet && !showCreateForm && !editingSweet && (
-        <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4 bg-gradient-to-r from-amber-50 via-orange-50 to-yellow-50 rounded-2xl p-6 md:p-8 border border-amber-100">
+        <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4 bg-gradient-to-r from-amber-900/10 via-orange-900/10 to-yellow-900/10 dark:bg-slate-900/30 rounded-2xl p-6 md:p-8 border border-amber-900/30">
 
 
           <Button onClick={() => setShowCreateForm(true)} className="self-start">
@@ -167,7 +167,7 @@ const SweetsPage = () => {
               <button
                 type="button"
                 onClick={() => setSearchItem("")}
-                className="absolute right-3 top-9 text-gray-400 hover:text-gray-600"
+                className="absolute right-3 top-9 text-muted-foreground hover:text-foreground"
                 aria-label="Clear search"
               >
                 ✕
@@ -181,9 +181,9 @@ const SweetsPage = () => {
           </div>
 
           <div className="flex flex-col gap-1">
-            <label className="text-sm font-medium text-gray-700">Category</label>
+            <label className="text-sm font-medium text-muted-foreground">Category</label>
             <select
-              className="p-2 border rounded-md bg-white"
+              className="p-2 border rounded-md bg-card text-foreground"
               value={category}
               onChange={(e) => setCategory(e.target.value)}
             >
@@ -195,9 +195,9 @@ const SweetsPage = () => {
           </div>
 
           <div className="flex flex-col gap-1">
-            <label className="text-sm font-medium text-gray-700">Sort</label>
+            <label className="text-sm font-medium text-muted-foreground">Sort</label>
             <select
-              className="p-2 border rounded-md bg-white"
+              className="p-2 border rounded-md bg-card text-foreground"
               value={sort}
               onChange={(e) => setSort(e.target.value)}
             >
@@ -210,13 +210,13 @@ const SweetsPage = () => {
           </div>
         </div>
 
-        <div className="flex items-center justify-between text-sm text-gray-500">
+        <div className="flex items-center justify-between text-sm text-muted-foreground">
           <span>
             {loading
               ? "Loading..."
               : sweets.length > 0
-              ? `Showing ${sweets.length} of ${totalPages * limit || sweets.length} sweets`
-              : "No sweets to display"}
+                ? `Showing ${sweets.length} of ${totalPages * limit || sweets.length} sweets`
+                : "No sweets to display"}
           </span>
           {(searchItem || category !== "all" || sort !== "newest") && (
             <button
@@ -226,7 +226,7 @@ const SweetsPage = () => {
                 setCategory("all");
                 setSort("newest");
               }}
-              className="text-amber-700 hover:underline font-medium"
+              className="text-amber-700 dark:text-amber-400 hover:underline font-medium"
             >
               Clear filters
             </button>
@@ -320,7 +320,7 @@ const SweetsPage = () => {
                 onClick={() => setCurrentPage(index + 1)}
                 className={`w-10 h-10 rounded-full border ${currentPage === index + 1
                     ? "bg-amber-500 text-white border-amber-500"
-                    : "bg-white text-gray-600 hover:bg-amber-50"
+                    : "bg-card text-foreground hover:bg-amber-900/20 dark:text-muted-foreground dark:hover:bg-amber-900/20"
                   }`}
               >
                 {index + 1}
@@ -338,7 +338,7 @@ const SweetsPage = () => {
             Next
           </Button>
         </div>
-        <p className="text-sm text-gray-500">
+        <p className="text-sm text-muted-foreground">
           Showing Page {currentPage} of {totalPages}
         </p>
       </div>
@@ -355,12 +355,12 @@ const SweetsPage = () => {
       {sweets.length === 0 && !loading && (
         <Card className="p-12 text-center">
           <div className="text-6xl mb-4">🍬</div>
-          <h3 className="text-xl font-semibold text-gray-900 mb-2">
+          <h3 className="text-xl font-semibold text-foreground mb-2">
             {searchItem || category !== "all"
               ? "No sweets match your filters."
               : "No sweets yet"}
           </h3>
-          <p className="text-gray-600 mb-4">
+          <p className="text-muted-foreground mb-4">
             {searchItem || category !== "all"
               ? "Try a different search or clear filters."
               : canCreateSweet

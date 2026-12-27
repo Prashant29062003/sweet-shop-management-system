@@ -68,7 +68,7 @@ const AdminDashboard = () => {
 
         setLiveStats(statsRes?.data || statsRes);
         setUsers(usersRes?.data || usersRes);
-        // setSweets(sweetsRes?.data || sweetsRes);
+        // setSweets(sweetsRes?.data?.sweets || sweetsRes?.sweets || []);
         const sweetData = sweetsRes?.data?.sweets || sweetsRes?.sweets || [];
       setSweets(sweetData);
       } catch (error) {
@@ -108,14 +108,14 @@ const AdminDashboard = () => {
     : [];
 
   if (loading)
-    return <div className="p-8 text-center">Loding Dashboard...</div>;
+    return <div className="p-8 text-center text-foreground">Loding Dashboard...</div>;
   return (
     <div className="space-y-6">
       <div>
-        <h2 className="text-2xl font-bold text-gray-900">
+        <h2 className="text-2xl font-bold text-foreground">
           Admin Control Panel
         </h2>
-        <p className="text-gray-600">
+        <p className="text-muted-foreground">
           Welcome back! Here is a quick overview of your shop.
         </p>
       </div>
@@ -128,10 +128,10 @@ const AdminDashboard = () => {
           >
             <div className="flex items-center justify-between">
               <div>
-                <p className="text-sm font-medium text-gray-500 uppercase">
+                <p className="text-sm font-medium text-muted-foreground uppercase">
                   {stat.label}
                 </p>
-                <p className="text-3xl font-bold text-gray-900 mt-1">
+                <p className="text-3xl font-bold text-foreground mt-1">
                   {stat.value}
                 </p>
               </div>
@@ -150,8 +150,8 @@ const AdminDashboard = () => {
 
       <div className="grid grid-cols-1 gap-6 mt-8">
         <Card className="overflow-hidden">
-          <div className="p-4 border-b bg-gray-50 flex justify-between items-center">
-            <h3 className="font-bold text-gray-800">
+          <div className="p-4 border-b bg-secondary dark:bg-slate-800 flex justify-between items-center">
+            <h3 className="font-bold text-foreground">
               {showAllUsers
                 ? "Complete User Directory"
                 : "Recent User Activity"}
@@ -167,24 +167,24 @@ const AdminDashboard = () => {
           <div className="overflow-x-auto">
             <table className="w-full text-left">
               <thead>
-                <tr className="text-xs uppercase bg-gray-100 text-gray-600">
+                <tr className="text-xs uppercase bg-secondary dark:bg-slate-800 text-muted-foreground">
                   <th className="p-4">User</th>
                   <th className="p-4">Role</th>
                   <th className="p-4">Total Orders</th>
                   <th className="p-4 text-right">Action</th>
                 </tr>
               </thead>
-              <tbody className="divide-y">
+              <tbody className="divide-border">
                 {displayedUsers.map((u) => (
                   <tr
                     key={u._id}
-                    className="hover:bg-gray-50 transition-colors"
+                    className="hover:bg-secondary dark:hover:bg-slate-800/50 transition-colors"
                   >
                     <td className="p-4">
-                      <div className="font-medium text-gray-900">
+                      <div className="font-medium text-foreground">
                         {u.username}
                       </div>
-                      <div className="text-xs text-gray-500">{u.email}</div>
+                      <div className="text-xs text-muted-foreground">{u.email}</div>
                     </td>
                     <td className="p-4">
                       <Badge
@@ -194,7 +194,7 @@ const AdminDashboard = () => {
                       </Badge>
                     </td>
                     <td className="p-4">
-                      <span className="font-semibold">
+                      <span className="font-semibold text-foreground">
                         {u.payments?.length || 0}
                       </span>{" "}
                       orders
@@ -203,8 +203,7 @@ const AdminDashboard = () => {
                       <Button
                         size="sm"
                         variant="outline"
-                        onClick={() => navigate(`/dashboard/all-payments`)}
-                      >
+                        onClick={() => navigate(`/dashboard/all-payments`)}>
                         View Payments
                       </Button>
                     </td>
@@ -217,7 +216,7 @@ const AdminDashboard = () => {
       </div>
 
       <Card className="p-6">
-        <h3 className="text-lg font-semibold mb-4">Print Report Settings</h3>
+        <h3 className="text-lg font-semibold mb-4 text-foreground">Print Report Settings</h3>
         <div className="flex flex-col gap-3 mb-6">
           <label className="flex items-center gap-2 cursor-pointer">
             <input
@@ -227,8 +226,7 @@ const AdminDashboard = () => {
                 setPrintOptions({
                   ...printOptions,
                   includeSweets: e.target.checked,
-                })
-              }
+                })}
             />
             Include Sweets Inventory
           </label>
@@ -240,8 +238,7 @@ const AdminDashboard = () => {
                 setPrintOptions({
                   ...printOptions,
                   includeUsers: e.target.checked,
-                })
-              }
+                })}
             />
             Include User Directory
           </label>
@@ -251,7 +248,7 @@ const AdminDashboard = () => {
           variant="outline"
           onClick={triggerPrint}
           disabled={!printOptions.includeSweets && !printOptions.includeUsers}
-          className="border-2 hover:bg-black hover:text-white cursor-pointer"
+          className="border-2 border-border hover:bg-amber-600 hover:text-white dark:hover:bg-amber-400 dark:hover:text-slate-900 cursor-pointer"
         >
           Generate Selected PDF
         </Button>

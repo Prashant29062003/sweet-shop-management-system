@@ -59,16 +59,16 @@ const Login = () => {
   };
 
   return (
-    <div className="min-h-screen bg-gray-50">
+    <div className="min-h-screen bg-background">
       <Navbar />
-      <div className="min-h-[calc(100vh-4rem)] flex items-center justify-center bg-linear-to-br from-amber-50 via-orange-50 to-yellow-50 px-4 py-8">
-      <Card className="p-6 w-full max-w-md shadow-xl border-t-4 border-amber-600">
+      <div className="min-h-[calc(100vh-4rem)] flex items-center justify-center bg-gradient-to-br from-amber-900/10 via-orange-900/10 to-yellow-900/10 dark:bg-background px-4 py-8">
+      <Card className="p-6 w-full max-w-md shadow-xl border-t-4 border-amber-600 dark:border-amber-500">
         <div className="text-center mb-5">
           <div className="text-4xl mb-2 animate-bounce-short">🍬</div>
-          <h1 className="text-2xl font-bold text-amber-900 font-serif">
+          <h1 className="text-2xl font-bold text-amber-900 dark:text-amber-400 font-serif">
             Sweet Shop
           </h1>
-          <p className="text-gray-500 text-xs tracking-wide uppercase">
+          <p className="text-muted-foreground text-xs tracking-wide uppercase">
             Sign in to continue
           </p>
         </div>
@@ -99,7 +99,7 @@ const Login = () => {
               <Link
                 to="/forgot-password"
                 title="Forgot password link"
-                className="text-xs font-semibold text-amber-700 hover:text-amber-800 transition-colors"
+                className="text-xs font-semibold text-amber-700 dark:text-amber-400 hover:text-amber-600 dark:hover:text-amber-300 transition-colors"
               >
                 Forgot password?
               </Link>
@@ -160,10 +160,10 @@ const Login = () => {
           {/* 3. Divider and Google Button */}
           <div className="relative my-4">
             <div className="absolute inset-0 flex items-center">
-              <div className="w-full border-t border-gray-300"></div>
+              <div className="w-full border-t border-border"></div>
             </div>
             <div className="relative flex justify-center text-sm">
-              <span className="px-2 bg-white text-gray-500">
+              <span className="px-2 bg-card text-muted-foreground">
                 Or continue with
               </span>
             </div>
@@ -181,18 +181,18 @@ const Login = () => {
             />
           </div>
 
-          <p className="text-center text-sm text-gray-600 pt-2">
+          <p className="text-center text-sm text-muted-foreground pt-2">
             Need a staff account?{" "}
             <Link
               to="/register"
-              className="font-bold text-amber-700 hover:underline"
+              className="font-bold text-amber-700 dark:text-amber-400 hover:underline"
             >
               Register here
             </Link>
           </p>
         </form>
 
-        <p className="text-center text-xs text-gray-400 mt-2">
+        <p className="text-center text-xs text-muted-foreground mt-2">
           Demo: admin@sweetshop.com / admin123
         </p>
       </Card>

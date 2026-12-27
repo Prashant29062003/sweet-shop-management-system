@@ -22,34 +22,34 @@ const AdminPaymentPage = () => {
 
   return (
     <div className="space-y-6">
-      <h2 className="text-2xl font-bold text-gray-900">
+      <h2 className="text-2xl font-bold text-foreground">
         Global Payment Records
       </h2>
       <Badge variant="info">{payments.length} Total Transactions</Badge>
       <Card>
         <div className="overflow-x-auto">
-          <table className="min-w-full divide-y divide-gray-200">
+          <table className="min-w-full divide-y divide-border">
             <thead>
-              <tr className="bg-gray-50 text-xs font-medium text-gray-500 uppercase">
+              <tr className="bg-secondary dark:bg-slate-800 text-xs font-medium text-muted-foreground uppercase">
                 <th className="px-6 py-3 text-left">User</th>
                 <th className="px-6 py-3 text-left">Amount</th>
                 <th className="px-6 py-3 text-left">Date & Time</th>
               </tr>
             </thead>
-            <tbody className="bg-white divide-y divide-gray-200">
+            <tbody className="bg-card divide-y divide-border">
               {payments.length > 0 ? (
                 payments.map((p) => (
                   <tr key={p._id}>
                     <td className="px-6 py-4 text-sm">
-                      <div className="font-bold">
+                      <div className="font-bold text-foreground">
                         {p.user?.username || "Unknown User"}
                       </div>
-                      <div className="text-gray-400 text-xs">
+                      <div className="text-muted-foreground text-xs">
                         {p.user?.email || "N/A"}
                       </div>
                     </td>
-                    <td className="px-6 py-4 text-sm">₹{p.amount}</td>
-                    <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-600">
+                    <td className="px-6 py-4 text-sm text-foreground">₹{p.amount}</td>
+                    <td className="px-6 py-4 whitespace-nowrap text-sm text-muted-foreground">
                       <div className="font-medium">
                         {new Date(p.createdAt).toLocaleDateString("en-IN", {
                           day: "2-digit",
@@ -57,7 +57,7 @@ const AdminPaymentPage = () => {
                           year: "numeric",
                         })}
                       </div>
-                      <div className="text-xs text-gray-400">
+                      <div className="text-xs text-muted-foreground">
                         {new Date(p.createdAt).toLocaleTimeString([], {
                           hour: "2-digit",
                           minute: "2-digit",

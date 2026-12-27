@@ -38,14 +38,14 @@ const Modal = ({ isOpen, onClose, title, children, size = "lg" }) => {
         >
           <button
             onClick={onClose}
-            className="cursor-pointer absolute top-4 right-4 z-10 text-gray-400 hover:text-gray-600 font-semibold text-xl rounded-full border border-gray-200 hover:bg-gray-100 w-9 h-9 flex items-center justify-center"
+            className="cursor-pointer absolute top-4 right-4 z-10 text-muted-foreground hover:text-foreground border border-border hover:bg-slate-800 font-semibold text-xl rounded-full w-9 h-9 flex items-center justify-center"
             aria-label="Close" 
           >
             ✕
           </button>
           {title && (
             <div className="px-6 pt-6">
-              <h2 className="text-2xl font-bold text-gray-900">{title}</h2>
+              <h2 className="text-2xl font-bold text-foreground">{title}</h2>
             </div>
           )}
           <div className="p-6">{children}</div>

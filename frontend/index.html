@@ -13,10 +13,27 @@
 
   <link rel="icon" type="image/png" sizes="192x192" href="./src/assets/favicon_io/android-chrome-192x192.png" />
   <link rel="icon" type="image/png" sizes="192x192" href="./src/assets/favicon_io/android-chrome-192x192.png" />
+
 </head>
 
 <body>
   <div id="root"></div>
+  <!-- Apply theme before React hydrates to prevent flash of wrong theme -->
+  <script>
+    (function () {
+      try {
+        var stored = localStorage.getItem('sweet-shop-theme');
+        var prefersDark =
+          stored === 'dark' ||
+          (!stored && window.matchMedia('(prefers-color-scheme: dark)').matches);
+        if (prefersDark) {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) {
+        // localStorage may be unavailable; ignore
+      }
+    })();
+  </script>
   <script type="module" src="/src/main.jsx"></script>
 </body>
 

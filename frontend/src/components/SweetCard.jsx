@@ -14,7 +14,7 @@ const SweetCard = ({ sweet, onEdit, onUpdateInventory }) => {
 
   const isLowStock = sweet.quantityInStock < 10;
 
-  const {addToCart} = useCart();
+  const { addToCart } = useCart();
   const { user } = useAuth();
   const navigate = useNavigate();
   const isGuest = !user;
@@ -31,7 +31,7 @@ const SweetCard = ({ sweet, onEdit, onUpdateInventory }) => {
         <img
           src={imageSrc}
           alt={sweet.name}
-          className="w-full h-40 object-cover rounded-md bg-gray-100"
+          className="w-full h-40 object-cover rounded-md bg-card"
           onError={(e) => {
             e.currentTarget.src = "https://placehold.co/600x400?text=Sweet";
           }}
@@ -50,11 +50,11 @@ const SweetCard = ({ sweet, onEdit, onUpdateInventory }) => {
       </div>
 
       <div className="flex justify-between items-start mb-2">
-        <h3 className="text-lg font-semibold text-gray-900 line-clamp-1">{sweet.name}</h3>
+        <h3 className="text-lg font-semibold text-foreground line-clamp-1">{sweet.name}</h3>
       </div>
 
-      <div className="flex items-center gap-1 text-xs text-gray-500 mb-3">
-        <span className="text-amber-500">
+      <div className="flex items-center gap-1 text-xs text-muted-foreground mb-3">
+        <span className="text-amber-500 dark:text-amber-400">
           {"★".repeat(Math.round(sweet.averageRating || 0))}
           {"☆".repeat(5 - Math.round(sweet.averageRating || 0))}
         </span>
@@ -64,24 +64,24 @@ const SweetCard = ({ sweet, onEdit, onUpdateInventory }) => {
         </span>
       </div>
 
-      <p className="text-sm text-gray-600 mb-4 line-clamp-2">
+      <p className="text-sm text-muted-foreground mb-4 line-clamp-2">
         {sweet.description || "No description available"}
       </p>
 
       <div className="flex justify-between items-center mb-4">
         <div>
-          <p className="text-2xl font-bold text-amber-600">₹{sweet.price}</p>
-          <p className="text-xs text-gray-500">per piece</p>
+          <p className="text-2xl font-bold text-amber-600 dark:text-amber-400">₹{sweet.price}</p>
+          <p className="text-xs text-muted-foreground">per piece</p>
         </div>
         <div className="text-right">
           <p
             className={`text-lg font-semibold ${
-              isLowStock ? "text-red-600" : "text-green-600"
+              isLowStock ? "text-red-500 dark:text-red-400" : "text-green-500 dark:text-green-400"
             }`}
           >
             {sweet.quantityInStock} Kg
           </p>
-          <p className="text-xs text-gray-500">in stock</p>
+          <p className="text-xs text-muted-foreground">in stock</p>
         </div>
       </div>
 
@@ -122,8 +122,8 @@ const SweetCard = ({ sweet, onEdit, onUpdateInventory }) => {
             {sweet.quantityInStock === 0 && !isGuest
               ? "Out of Stock"
               : isGuest
-              ? "Login to Add"
-              : "Add to Basket"}
+                ? "Login to Add"
+                : "Add to Basket"}
           </Button>
         )}
       </div>

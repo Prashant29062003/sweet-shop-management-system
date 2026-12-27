@@ -100,7 +100,7 @@ const InventoryPage = () => {
       <div className="flex items-center justify-center h-64">
         <div className="text-center">
           <div className="text-4xl mb-2">📊</div>
-          <p className="text-gray-600">Loading inventory...</p>
+          <p className="text-muted-foreground">Loading inventory...</p>
         </div>
       </div>
     );
@@ -120,28 +120,26 @@ const InventoryPage = () => {
   return (
     <div className="space-y-6">
       <div>
-        <h2 className="text-2xl font-bold text-gray-900">Inventory Overview</h2>
-        <p className="text-gray-600 text-sm mt-1">
+        <h2 className="text-2xl font-bold text-foreground">Inventory Overview</h2>
+        <p className="text-muted-foreground text-sm mt-1">
           Monitor stock levels across all products
         </p>
       </div>
 
       {hasAnyEditPermission && (
-        <div className="flex justify-between items-center gap-3 bg-white p-2 px-4 rounded-lg border shadow-sm">
+        <div className="flex justify-between items-center gap-3 bg-card p-2 px-4 rounded-lg border border-border shadow-sm">
           <div>
-            <span className="text-sm font-medium text-gray-700">Edit Mode</span>
+            <span className="text-sm font-medium text-muted-foreground">Edit Mode</span>
           <button
             onClick={() => setIsEditMode(!isEditMode)}
             className={`relative inline-flex h-6 w-11 items-center rounded-full transition-colors ${
-              isEditMode ? "bg-amber-500" : "bg-gray-200"
-            }`}
-          >
+              isEditMode ? "bg-amber-500" : "bg-secondary dark:bg-slate-800"
+            }`}>
             <span
-              className={`inline-block h-4 w-4 transform rounded-full bg-white transition-transform ${
+              className={`inline-block h-4 w-4 transform rounded-full bg-card transition-transform ${
                 isEditMode ? "translate-x-6" : "translate-x-1"
-              }`}
-            />
-          </button>
+              }`} />
+            </button>
           </div>
 
           <div>
@@ -149,13 +147,11 @@ const InventoryPage = () => {
               onClick={() => setShowLowStockOnly(!showLowStockOnly)}
               className={`flex items-center gap-2 px-3 py-1.5 rounded-lg border text-sm font-medium transition-all ${
                 showLowStockOnly
-                  ? "bg-red-50 border-red-200 text-red-700 shadow-sm"
-                  : "bg-white border-gray-200 text-gray-600 hover:bg-gray-50"
-              }`}
-            >
+                  ? "bg-red-900/20 border-red-800/50 text-red-400 shadow-sm"
+                  : "bg-card border-border text-muted-foreground hover:bg-secondary"
+              }`}>
               <span
-                className={showLowStockOnly ? "text-red-500" : "text-gray-400"}
-              >
+                className={showLowStockOnly ? "text-red-400" : "text-muted-foreground"}>
                 ⚠️
               </span>
               Low Stock Only ({lowStockCount})
@@ -168,36 +164,36 @@ const InventoryPage = () => {
 
       <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
         <Card className="p-4 border-l-4 border-amber-500">
-          <p className="text-sm text-gray-500 uppercase font-bold">
+          <p className="text-sm text-muted-foreground uppercase font-bold">
             Total Products
           </p>
-          <p className="text-2xl font-bold">{totalItems}</p>
+          <p className="text-2xl font-bold text-foreground">{totalItems}</p>
         </Card>
 
         <Card className="p-4 border-l-4 border-red-500">
-          <p className="text-sm text-gray-500 uppercase font-bold">
+          <p className="text-sm text-muted-foreground uppercase font-bold">
             Low Stock Alerts
           </p>
-          <p className="text-2xl font-bold text-red-600">{lowStockCount}</p>
+          <p className="text-2xl font-bold text-red-500 dark:text-red-400">{lowStockCount}</p>
         </Card>
 
         <Card className="p-4 border-l-4 border-green-500">
-          <p className="text-sm text-gray-500 uppercase font-bold">
+          <p className="text-sm text-muted-foreground uppercase font-bold">
             Inventory Value
           </p>
-          <p className="text-2xl font-bold text-green-600">
+          <p className="text-2xl font-bold text-green-500 dark:text-green-400">
             ₹{totalStockValue.toLocaleString("en-IN")}
           </p>
         </Card>
 
         <Card className="p-4 border-l-4 border-blue-500">
-          <p className="text-sm text-gray-500 uppercase font-bold">
+          <p className="text-sm text-muted-foreground uppercase font-bold">
             Potential Sales Value
           </p>
-          <p className="text-2xl font-bold text-blue-600">
+          <p className="text-2xl font-bold text-blue-500 dark:text-blue-400">
             ₹{totalStockValue.toLocaleString("en-IN")}
           </p>
-          <p className="text-xs text-gray-400 mt-1">
+          <p className="text-xs text-muted-foreground mt-1">
             Based on current stock and prices
           </p>
         </Card>
@@ -205,44 +201,44 @@ const InventoryPage = () => {
 
       <Card>
         <div className="overflow-x-auto">
-          <table className="min-w-full divide-y divide-gray-200">
-            <thead className="bg-gray-50">
+          <table className="min-w-full divide-y divide-border">
+            <thead className="bg-secondary dark:bg-slate-800">
               <tr>
-                <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                <th className="px-6 py-3 text-left text-xs font-medium text-muted-foreground uppercase tracking-wider">
                   Sweet Name
                 </th>
-                <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                <th className="px-6 py-3 text-left text-xs font-medium text-muted-foreground uppercase tracking-wider">
                   Price
                 </th>
-                <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                <th className="px-6 py-3 text-left text-xs font-medium text-muted-foreground uppercase tracking-wider">
                   Stock
                 </th>
-                <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                <th className="px-6 py-3 text-left text-xs font-medium text-muted-foreground uppercase tracking-wider">
                   Status
                 </th>
                 {isEditMode && (
-                  <th className="px-6 py-3 text-right text-xs font-medium text-amber-600 uppercase">
+                  <th className="px-6 py-3 text-right text-xs font-medium text-amber-600 dark:text-amber-400 uppercase">
                     Actions
                   </th>
                 )}
               </tr>
             </thead>
-            <tbody className="bg-white divide-y divide-gray-200">
+            <tbody className="bg-card divide-y divide-border">
               {filteredInventory.map((item) => (
                 <tr
                   key={item._id}
-                  className="hover:bg-gray-50 transition-colors"
+                  className="hover:bg-secondary dark:hover:bg-slate-800/50 transition-colors"
                 >
                   <td className="px-6 py-4">
-                    <div className="text-sm font-medium text-gray-900">
+                    <div className="text-sm font-medium text-foreground">
                       {item.name}
                     </div>
-                    <div className="text-xs text-gray-400 truncate max-w-[200px]">
+                    <div className="text-xs text-muted-foreground truncate max-w-[200px]">
                       {item.description}
                     </div>
                   </td>
-                  <td className="px-6 py-4 text-sm">₹{item.price}</td>
-                  <td className="px-6 py-4 text-sm">{item.quantityInStock}</td>
+                  <td className="px-6 py-4 text-sm text-foreground">₹{item.price}</td>
+                  <td className="px-6 py-4 text-sm text-foreground">{item.quantityInStock}</td>
                   <td className="px-6 py-4">
                     <Badge
                       variant={item.quantityInStock < 10 ? "danger" : "success"}
@@ -265,7 +261,7 @@ const InventoryPage = () => {
           {filteredInventory.length === 0 && (
             <div className="text-center py-12">
               <div className="text-4xl mb-2">🔍</div>
-              <p className="text-gray-600">
+              <p className="text-muted-foreground">
                 {showLowStockOnly
                   ? "Great! No low stock items found."
                   : "No inventory data available"}
@@ -273,7 +269,7 @@ const InventoryPage = () => {
               {showLowStockOnly && (
                 <button
                   onClick={() => setShowLowStockOnly(false)}
-                  className="mt-2 text-amber-600 text-sm font-medium hover:underline"
+                  className="mt-2 text-amber-600 dark:text-amber-400 text-sm font-medium hover:underline"
                 >
                   Clear filter
                 </button>
@@ -285,8 +281,8 @@ const InventoryPage = () => {
 
       {isModalOpen && (
         <div className="fixed inset-0 bg-black/50 flex items-center justify-center z-50 p-4 backdrop-blur-sm">
-          <div className="bg-white rounded-xl p-6 max-w-lg w-full shadow-2xl space-y-4">
-            <h3 className="text-xl font-bold">
+          <div className="bg-card rounded-xl p-6 max-w-lg w-full shadow-2xl space-y-4">
+            <h3 className="text-xl font-bold text-foreground">
               {canUpdateSweet
                 ? "Edit Product Details"
                 : "Update Stock Quantity"}
@@ -294,13 +290,13 @@ const InventoryPage = () => {
 
             <div className="grid grid-cols-2 gap-4">
               <div className="col-span-2">
-                <label className="text-xs font-bold uppercase text-gray-500">
+                <label className="text-xs font-bold uppercase text-muted-foreground">
                   Sweet Name {!canUpdateSweet && "🔒"}
                 </label>
                 <Input
                   disabled={!canUpdateSweet}
                   className={
-                    !canUpdateSweet ? "bg-gray-100 cursor-not-allowed" : ""
+                    !canUpdateSweet ? "bg-secondary dark:bg-slate-800 cursor-not-allowed" : ""
                   }
                   value={formData.name}
                   onChange={(e) =>
@@ -310,7 +306,7 @@ const InventoryPage = () => {
               </div>
 
               <div>
-                <label className="text-xs font-bold uppercase text-gray-500">
+                <label className="text-xs font-bold uppercase text-muted-foreground">
                   Price (₹)
                 </label>
                 <Input
@@ -324,7 +320,7 @@ const InventoryPage = () => {
               </div>
 
               <div>
-                <label className="text-xs font-bold uppercase text-gray-500">
+                <label className="text-xs font-bold uppercase text-muted-foreground">
                   Stock Quantity
                 </label>
                 <Input
@@ -341,13 +337,13 @@ const InventoryPage = () => {
               </div>
 
               <div className="col-span-2">
-                <label className="text-xs font-bold uppercase text-gray-500">
+                <label className="text-xs font-bold uppercase text-muted-foreground">
                   Description
                 </label>
                 <textarea
                   disabled={!canUpdateSweet}
                   className={`w-full border rounded-md p-2 text-sm outline-none focus:ring-2 focus:ring-amber-500 ${
-                    !canUpdateSweet ? "bg-gray-50 text-gray-400" : ""
+                    !canUpdateSweet ? "bg-secondary dark:bg-slate-800 text-muted-foreground" : ""
                   }`}
                   rows="3"
                   value={formData.description}

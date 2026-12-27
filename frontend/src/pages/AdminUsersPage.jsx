@@ -118,9 +118,9 @@ const AdminUsersPage = () => {
     <div className="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-3 gap-8">
       {/* Left Column: Create Form */}
       <div className="lg:col-span-1 space-y-6">
-        <h2 className="text-2xl font-bold text-gray-900">User Management</h2>
+        <h2 className="text-2xl font-bold text-foreground">User Management</h2>
         <Card className="p-6 sticky top-24">
-          <h3 className="text-xl font-semibold mb-4">Create New Account</h3>
+          <h3 className="text-xl font-semibold mb-4 text-foreground">Create New Account</h3>
           {error && (
             <Alert variant="error" className="mb-4">
               {error}
@@ -154,11 +154,11 @@ const AdminUsersPage = () => {
               disabled={loading}
             />
             <div className="flex flex-col">
-              <label className="text-sm font-medium text-gray-700 mb-1">
+              <label className="text-sm font-medium text-muted-foreground mb-1">
                 Role
               </label>
               <select
-                className="px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-amber-500"
+                className="px-4 py-2 border border-border rounded-lg focus:ring-2 focus:ring-amber-500 bg-card text-foreground"
                 value={form.role}
                 onChange={(e) => setForm({ ...form, role: e.target.value })}
                 disabled={loading}
@@ -177,7 +177,7 @@ const AdminUsersPage = () => {
 
       {/* Right Column: User List Table */}
       <div className="lg:col-span-2">
-        <h3 className="text-2xl font-semibold mb-6 text-gray-900">
+        <h3 className="text-2xl font-semibold mb-6 text-foreground">
           All Users ({users.length})
         </h3>
 
@@ -188,46 +188,46 @@ const AdminUsersPage = () => {
         )}
 
         {listLoading ? (
-          <div className="text-center py-20 bg-white rounded-xl border animate-pulse">
+          <div className="text-center py-20 bg-card rounded-xl border border-border animate-pulse">
             Loading user database...
           </div>
         ) : (
           <Card className="overflow-hidden">
             <div className="overflow-x-auto">
-              <table className="min-w-full divide-y divide-gray-200">
-                <thead className="bg-gray-50">
+              <table className="min-w-full divide-y divide-border">
+                <thead className="bg-secondary dark:bg-slate-800">
                   <tr>
-                    <th className="px-6 py-3 text-left text-xs font-bold text-gray-500 uppercase">
+                    <th className="px-6 py-3 text-left text-xs font-bold text-muted-foreground uppercase">
                       User Info
                     </th>
-                    <th className="px-6 py-3 text-left text-xs font-bold text-gray-500 uppercase">
+                    <th className="px-6 py-3 text-left text-xs font-bold text-muted-foreground uppercase">
                       Role & Status
                     </th>
-                    <th className="px-6 py-3 text-right text-xs font-bold text-gray-500 uppercase">
+                    <th className="px-6 py-3 text-right text-xs font-bold text-muted-foreground uppercase">
                       Actions
                     </th>
                   </tr>
                 </thead>
-                <tbody className="bg-white divide-y divide-gray-200">
+                <tbody className="bg-card divide-y divide-border">
                   {users.map((user) => (
                     <tr
                       key={user._id}
-                      className="hover:bg-gray-50 transition-colors"
+                      className="hover:bg-secondary dark:hover:bg-slate-800/50 transition-colors"
                     >
                       <td className="px-6 py-4">
-                        <div className="font-medium text-gray-900">
+                        <div className="font-medium text-foreground">
                           {user.username}
                         </div>
-                        <div className="text-xs text-gray-500">
+                        <div className="text-xs text-muted-foreground">
                           {user.email}
                         </div>
                       </td>
                       <td className="px-6 py-4">
                         <div>
                           <select
-                            className={`text-xs font-semibold px-2 py-1 rounded-md border focus:ring-1 focus:ring-amber-500 bg-white${
-                              user.role === "admin" ? "text-red-600 border-red-200": 
-                              user.role === "staff" ? "text-blue-600 border-blue-200" : "text-gray-600 border-gray-200"
+                            className={`text-xs font-semibold px-2 py-1 rounded-md border focus:ring-1 focus:ring-amber-500 bg-card ${
+                              user.role === "admin" ? "text-red-400 dark:text-red-300 border-red-800/50" : 
+                              user.role === "staff" ? "text-blue-400 dark:text-blue-300 border-blue-800/50" : "text-muted-foreground border-border"
                             }`}
                             value={user.role}
                             onChange={(e) =>
@@ -245,8 +245,8 @@ const AdminUsersPage = () => {
                           {user.role === "staff" && (
                             <span className={`text-[10px] uppercase font-bold px-2 py-0.5 rounded-full w-fit ${
                               user.isEmailVerified 
-                                ? "bg-green-100 text-green-700" 
-                                : "bg-amber-100 text-amber-700 animate-pulse"
+                                ? "bg-green-900/20 text-green-400" 
+                                : "bg-amber-900/20 text-amber-400 animate-pulse"
                             }`}>
                               {user.isEmailVerified ? "Approved" : "Pending Approval"}
                             </span>
@@ -258,14 +258,14 @@ const AdminUsersPage = () => {
                         {user.role === "staff" && !user.isEmailVerified && (
                           <button
                             onClick={() => handleApprove(user._id)}
-                            className="text-xs font-bold text-green-600 hover:text-green-800 bg-green-50 px-2 py-1 rounded border border-green-200"
+                            className="text-xs font-bold text-green-400 hover:text-green-300 bg-green-900/20 px-2 py-1 rounded border border-green-800/50"
                           >
                             Approve
                           </button>
                         )}
                         <button
                           onClick={() => handleDelete(user._id)}
-                          className="text-xs font-semibold text-red-500 hover:text-red-700"
+                          className="text-xs font-semibold text-red-400 hover:text-red-300"
                         >
                           Delete
                         </button>

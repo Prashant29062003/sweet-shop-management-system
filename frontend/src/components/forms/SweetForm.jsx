@@ -55,9 +55,9 @@ const SweetForm = ({ sweet, onSubmit, onCancel }) => {
       .filter(Boolean);
 
     if (images.some((u) => !(u.startsWith("http://") || u.startsWith("https://")))) {
-      setError("All image URLs must start with http:// or https://");
-      setLoading(false);
-      return;
+        setError("All image URLs must start with http:// or https://");
+        setLoading(false);
+        return;
     }
 
     try {
@@ -109,9 +109,9 @@ const SweetForm = ({ sweet, onSubmit, onCancel }) => {
             disabled={loading}
           />
           <div className="flex flex-col gap-1">
-            <label className="text-sm font-medium text-gray-700">Category</label>
+            <label className="text-sm font-medium text-muted-foreground">Category</label>
             <select
-              className="p-2 border rounded-md bg-white"
+              className="p-2 border rounded-md bg-card text-foreground"
               value={formData.category}
               onChange={(e) => setFormData({ ...formData, category: e.target.value })}
               disabled={loading}
@@ -145,7 +145,7 @@ const SweetForm = ({ sweet, onSubmit, onCancel }) => {
         </div>
 
         <div className="flex flex-col gap-1">
-          <label className="text-sm font-medium text-gray-700">
+          <label className="text-sm font-medium text-muted-foreground">
             Gallery Images (one URL per line)
           </label>
           <textarea

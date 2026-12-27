@@ -37,11 +37,11 @@ const Register = () => {
   };
 
   return (
-    <div className="min-h-screen bg-gray-50">
+    <div className="min-h-screen bg-background">
       <Navbar />
-      <div className="min-h-[calc(100vh-4rem)] flex items-center justify-center bg-gray-100 p-4">
+      <div className="min-h-[calc(100vh-4rem)] flex items-center justify-center bg-secondary dark:bg-slate-800 p-4">
       <Card className="w-full max-w-md p-8">
-        <h2 className="text-2xl font-bold mb-6 text-center text-amber-600">
+        <h2 className="text-2xl font-bold mb-6 text-center text-amber-600 dark:text-amber-400">
           Create Account
         </h2>
 
@@ -69,8 +69,7 @@ const Register = () => {
             type="email"
             value={formData.email}
             onChange={(e) =>
-              setFormData({ ...formData, email: e.target.value })
-            }
+              setFormData({ ...formData, email: e.target.value })}
             required
             autoComplete="email"
           />
@@ -79,21 +78,19 @@ const Register = () => {
             type="password"
             value={formData.password}
             onChange={(e) =>
-              setFormData({ ...formData, password: e.target.value })
-            }
+              setFormData({ ...formData, password: e.target.value })}
             required
             autoComplete="new-password"
           />
           <div className="flex flex-col gap-1">
-            <label className="text-sm font-medium text-gray-700">
+            <label className="text-sm font-medium text-muted-foreground">
               Register as:
             </label>
             <select
-              className="p-2 border rounded-md bg-white"
+              className="p-2 border rounded-md bg-card text-foreground"
               value={formData.role}
               onChange={(e) =>
-                setFormData({ ...formData, role: e.target.value })
-              }
+                setFormData({ ...formData, role: e.target.value })}
             >
               <option value="customer">Customer (Instant Access)</option>
               <option value="staff">Staff (Requires Approval)</option>
@@ -104,9 +101,9 @@ const Register = () => {
           </Button>
         </form>
 
-        <p className="mt-4 text-center text-sm text-gray-600">
+        <p className="mt-4 text-center text-sm text-muted-foreground">
           Already have an account?{" "}
-          <Link to="/login" className="text-amber-600 hover:underline">
+          <Link to="/login" className="text-amber-600 dark:text-amber-400 hover:underline">
             Login
           </Link>
         </p>

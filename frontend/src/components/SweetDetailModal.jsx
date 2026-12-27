@@ -18,8 +18,8 @@ const SweetDetailModal = ({ sweet, onClose, onEdit, onUpdateInventory }) => {
     Array.isArray(sweet.images) && sweet.images.length
       ? sweet.images
       : sweet.imageUrl || sweet.image
-      ? [sweet.imageUrl || sweet.image]
-      : [`https://placehold.co/800x600?text=${encodeURIComponent(sweet.name)}`];
+        ? [sweet.imageUrl || sweet.image]
+        : [`https://placehold.co/800x600?text=${encodeURIComponent(sweet.name)}`];
 
   const [activeIndex, setActiveIndex] = useState(0);
   const { user } = useAuth();
@@ -75,7 +75,7 @@ const SweetDetailModal = ({ sweet, onClose, onEdit, onUpdateInventory }) => {
     <Modal isOpen={!!sweet} onClose={onClose} size="xl" title={null}>
       <div className="grid grid-cols-1 md:grid-cols-2 gap-0 -m-6">
           {/* Carousel */}
-          <div className="bg-gray-100 p-4 md:p-6 flex flex-col">
+          <div className="bg-card p-4 md:p-6 flex flex-col">
             <div className="relative flex-1 flex items-center justify-center min-h-[260px]">
               <img
                 src={images[activeIndex]}
@@ -90,14 +90,14 @@ const SweetDetailModal = ({ sweet, onClose, onEdit, onUpdateInventory }) => {
                 <>
                   <button
                     onClick={goPrev}
-                    className="absolute left-2 top-1/2 -translate-y-1/2 bg-white/80 hover:bg-white text-gray-800 rounded-full w-9 h-9 flex items-center justify-center shadow"
+                    className="absolute left-2 top-1/2 -translate-y-1/2 bg-white/80 dark:bg-black/60 hover:bg-white dark:hover:bg-black text-gray-800 dark:text-slate-200 rounded-full w-9 h-9 flex items-center justify-center shadow"
                     aria-label="Previous image"
                   >
                     ‹
                   </button>
                   <button
                     onClick={goNext}
-                    className="absolute right-2 top-1/2 -translate-y-1/2 bg-white/80 hover:bg-white text-gray-800 rounded-full w-9 h-9 flex items-center justify-center shadow"
+                    className="absolute right-2 top-1/2 -translate-y-1/2 bg-white/80 dark:bg-black/60 hover:bg-white dark:hover:bg-black text-gray-800 dark:text-slate-200 rounded-full w-9 h-9 flex items-center justify-center shadow"
                     aria-label="Next image"
                   >
                     ›
@@ -118,7 +118,7 @@ const SweetDetailModal = ({ sweet, onClose, onEdit, onUpdateInventory }) => {
                     className={`flex-shrink-0 w-16 h-16 rounded-md overflow-hidden border-2 transition ${
                       idx === activeIndex
                         ? "border-amber-500"
-                        : "border-transparent opacity-70 hover:opacity-100"
+                        : "border-border opacity-70 hover:opacity-100"
                     }`}
                     aria-label={`View image ${idx + 1}`}
                   >
@@ -141,23 +141,23 @@ const SweetDetailModal = ({ sweet, onClose, onEdit, onUpdateInventory }) => {
             <Badge variant="info" className="mb-2">
               {sweet.category || "Confectionery"}
             </Badge>
-            <h2 className="text-3xl font-bold text-gray-900">{sweet.name}</h2>
-            <p className="text-gray-600">{sweet.description}</p>
+            <h2 className="text-3xl font-bold text-foreground">{sweet.name}</h2>
+            <p className="text-muted-foreground">{sweet.description}</p>
 
-            <div className="pt-4 border-t space-y-2">
+            <div className="pt-4 border-border space-y-2">
               <div className="flex justify-between">
-                <span className="text-gray-500">Price per unit:</span>
-                <span className="font-bold text-amber-700 text-xl">
+                <span className="text-muted-foreground">Price per unit:</span>
+                <span className="font-bold text-amber-700 dark:text-amber-400 text-xl">
                   ₹{sweet.price}
                 </span>
               </div>
               <div className="flex justify-between">
-                <span className="text-gray-500">Available Stock:</span>
+                <span className="text-muted-foreground">Available Stock:</span>
                 <span
                   className={`font-bold ${
                     sweet.quantityInStock < 10
-                      ? "text-red-600"
-                      : "text-green-600"
+                      ? "text-red-500 dark:text-red-400"
+                      : "text-green-500 dark:text-green-400"
                   }`}
                 >
                   {sweet.quantityInStock} units
@@ -195,13 +195,13 @@ const SweetDetailModal = ({ sweet, onClose, onEdit, onUpdateInventory }) => {
             )}
 
             {/* Rating summary */}
-            <div className="pt-4 border-t">
+            <div className="pt-4 border-border">
               <div className="flex items-center gap-2">
-                <span className="text-amber-500 text-lg">
+                <span className="text-amber-500 dark:text-amber-400 text-lg">
                   {"★".repeat(Math.round(summary?.averageRating || sweet.averageRating || 0))}
                   {"☆".repeat(5 - Math.round(summary?.averageRating || sweet.averageRating || 0))}
                 </span>
-                <span className="text-sm text-gray-600">
+                <span className="text-sm text-muted-foreground">
                   {(summary?.averageRating || sweet.averageRating || 0).toFixed(1)}{" "}
                   ({summary?.count || sweet.reviewCount || 0} reviews)
                 </span>
@@ -209,9 +209,9 @@ const SweetDetailModal = ({ sweet, onClose, onEdit, onUpdateInventory }) => {
             </div>
 
             {/* Reviews */}
-            <div className="pt-4 border-t space-y-3">
+            <div className="pt-4 border-border space-y-3">
               <div className="flex items-center justify-between">
-                <h3 className="font-semibold text-gray-900">Reviews</h3>
+                <h3 className="font-semibold text-foreground">Reviews</h3>
                 <select
                   className="text-xs border rounded px-2 py-1"
                   value={reviewSort}
@@ -226,35 +226,35 @@ const SweetDetailModal = ({ sweet, onClose, onEdit, onUpdateInventory }) => {
               {reviewError && <Alert variant="error">{reviewError}</Alert>}
 
               {reviewLoading && (
-                <p className="text-sm text-gray-500">Loading reviews...</p>
+                <p className="text-sm text-muted-foreground">Loading reviews...</p>
               )}
 
               {!reviewLoading && reviews.length === 0 && (
-                <p className="text-sm text-gray-500">No reviews yet. Be the first!</p>
+                <p className="text-sm text-muted-foreground">No reviews yet. Be the first!</p>
               )}
 
               <div className="max-h-48 overflow-y-auto space-y-3 pr-1">
                 {reviews.map((r) => (
-                  <div key={r._id} className="bg-gray-50 rounded-lg p-3">
+                  <div key={r._id} className="bg-secondary dark:bg-slate-800 rounded-lg p-3">
                     <div className="flex items-center justify-between">
-                      <span className="text-sm font-medium text-gray-800">
+                      <span className="text-sm font-medium text-foreground">
                         {r.user?.username || "Anonymous"}
                       </span>
-                      <span className="text-xs text-amber-500">
+                      <span className="text-xs text-amber-500 dark:text-amber-400">
                         {"★".repeat(r.rating)}
                         {"☆".repeat(5 - r.rating)}
                       </span>
                     </div>
                     {r.title && (
-                      <p className="text-sm font-semibold text-gray-900 mt-1">
+                      <p className="text-sm font-semibold text-foreground mt-1">
                         {r.title}
                       </p>
                     )}
                     {r.comment && (
-                      <p className="text-sm text-gray-600 mt-1">{r.comment}</p>
+                      <p className="text-sm text-muted-foreground mt-1">{r.comment}</p>
                     )}
                     {r.isVerifiedPurchase && (
-                      <span className="text-xs text-green-600 mt-1 inline-block">
+                      <span className="text-xs text-green-500 dark:text-green-400 mt-1 inline-block">
                         ✓ Verified purchase
                       </span>
                     )}
@@ -276,14 +276,14 @@ const SweetDetailModal = ({ sweet, onClose, onEdit, onUpdateInventory }) => {
                   ) : (
                     <div className="space-y-2 border rounded-lg p-3">
                       <div className="flex items-center gap-2">
-                        <span className="text-sm text-gray-600">Rating:</span>
+                        <span className="text-sm text-muted-foreground">Rating:</span>
                         {[1, 2, 3, 4, 5].map((n) => (
                           <button
                             key={n}
                             type="button"
                             onClick={() => setReviewRating(n)}
                             className={`text-lg ${
-                              n <= reviewRating ? "text-amber-500" : "text-gray-300"
+                              n <= reviewRating ? "text-amber-500 dark:text-amber-400" : "text-muted-foreground"
                             }`}
                             aria-label={`Rate ${n} stars`}
                           >
@@ -345,8 +345,8 @@ const SweetDetailModal = ({ sweet, onClose, onEdit, onUpdateInventory }) => {
                   )}
                 </div>
               ) : (
-                <p className="text-sm text-gray-500">
-                  <a href="/login" className="text-amber-700 hover:underline">
+                <p className="text-sm text-muted-foreground">
+                  <a href="/login" className="text-amber-700 dark:text-amber-400 hover:underline">
                     Log in
                   </a>{" "}
                   to write a review.

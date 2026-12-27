@@ -24,9 +24,9 @@ const ResetPassword = () => {
   };
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-gray-50">
+    <div className="min-h-screen flex items-center justify-center bg-background">
       <Card className="max-w-md w-full p-6">
-        <h2 className="text-2xl font-bold mb-4">Set New Password</h2>
+        <h2 className="text-2xl font-bold mb-4 text-foreground">Set New Password</h2>
         <form onSubmit={handleReset} className="space-y-4">
           <Input
             type="password"

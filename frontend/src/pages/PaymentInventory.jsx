@@ -26,49 +26,49 @@ const PaymentInventory = () => {
 
   return (
     <div className="space-y-6">
-      <h2 className="text-2xl font-bold text-gray-900">My Purchase History</h2>
+      <h2 className="text-2xl font-bold text-foreground">My Purchase History</h2>
 
-      {error && <p className="text-red-600 text-sm">{error}</p>}
+      {error && <p className="text-red-500 dark:text-red-400 text-sm">{error}</p>}
 
       {payments.length === 0 ? (
         <Card className="p-12 text-center">
           <div className="text-6xl mb-4">📦</div>
-          <h3 className="text-xl font-semibold text-gray-900 mb-2">
+          <h3 className="text-xl font-semibold text-foreground mb-2">
             No purchases yet
           </h3>
-          <p className="text-gray-600">Your orders will appear here.</p>
+          <p className="text-muted-foreground">Your orders will appear here.</p>
         </Card>
       ) : (
         <Card>
           <div className="overflow-x-auto">
-            <table className="min-w-full divide-y divide-gray-200">
-              <thead className="bg-gray-50">
+            <table className="min-w-full divide-y divide-border">
+              <thead className="bg-secondary dark:bg-slate-800">
                 <tr>
-                  <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">
+                  <th className="px-6 py-3 text-left text-xs font-medium text-muted-foreground uppercase">
                     Date
                   </th>
-                  <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">
+                  <th className="px-6 py-3 text-left text-xs font-medium text-muted-foreground uppercase">
                     Amount
                   </th>
-                  <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">
+                  <th className="px-6 py-3 text-left text-xs font-medium text-muted-foreground uppercase">
                     Method
                   </th>
-                  <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">
+                  <th className="px-6 py-3 text-left text-xs font-medium text-muted-foreground uppercase">
                     Status
                   </th>
-                  <th className="px-6 py-3 text-right text-xs font-medium text-gray-500 uppercase">
+                  <th className="px-6 py-3 text-right text-xs font-medium text-muted-foreground uppercase">
                     Details
                   </th>
                 </tr>
               </thead>
-              <tbody className="bg-white divide-y divide-gray-200">
+              <tbody className="bg-card divide-y divide-border">
                 {payments.map((p) => (
-                  <tr key={p._id} className="hover:bg-gray-50">
-                    <td className="px-6 py-4 text-sm">
+                  <tr key={p._id} className="hover:bg-secondary dark:hover:bg-slate-800/50">
+                    <td className="px-6 py-4 text-sm text-foreground">
                       {new Date(p.createdAt).toLocaleDateString()}
                     </td>
-                    <td className="px-6 py-4 text-sm font-bold">₹{p.amount}</td>
-                    <td className="px-6 py-4 text-sm uppercase">{p.method}</td>
+                    <td className="px-6 py-4 text-sm font-bold text-foreground">₹{p.amount}</td>
+                    <td className="px-6 py-4 text-sm uppercase text-foreground">{p.method}</td>
                     <td className="px-6 py-4">
                       <Badge
                         variant={p.status === "success" ? "success" : "warning"}

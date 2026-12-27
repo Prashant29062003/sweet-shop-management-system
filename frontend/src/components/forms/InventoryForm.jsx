@@ -43,13 +43,13 @@ const InventoryForm = ({ sweet, onSubmit, onCancel }) => {
   };
 
     
-
+  
   return (
     <div className="space-y-4">
-        <div className="bg-gray-50 p-4 rounded-lg">
+        <div className="bg-secondary dark:bg-slate-800 p-4 rounded-lg">
           <div className="flex justify-between items-center">
-            <span className="text-sm text-gray-600">Current Stock:</span>
-            <span className="text-lg font-semibold text-gray-900">{sweet.quantityInStock}</span>
+            <span className="text-sm text-muted-foreground">Current Stock:</span>
+            <span className="text-lg font-semibold text-foreground">{sweet.quantityInStock}</span>
           </div>
         </div>
 
