@@ -90,14 +90,14 @@ const SweetDetailModal = ({ sweet, onClose, onEdit, onUpdateInventory }) => {
                 <>
                   <button
                     onClick={goPrev}
-                    className="absolute left-2 top-1/2 -translate-y-1/2 bg-white/80 dark:bg-black/60 hover:bg-white dark:hover:bg-black text-gray-800 dark:text-slate-200 rounded-full w-9 h-9 flex items-center justify-center shadow"
+                    className="absolute left-2 top-1/2 -translate-y-1/2 bg-white/80 dark:bg-slate-800 hover:bg-white dark:hover:bg-slate-600 text-gray-800 dark:text-slate-100 rounded-full w-9 h-9 flex items-center justify-center shadow"
                     aria-label="Previous image"
                   >
                     ‹
                   </button>
                   <button
                     onClick={goNext}
-                    className="absolute right-2 top-1/2 -translate-y-1/2 bg-white/80 dark:bg-black/60 hover:bg-white dark:hover:bg-black text-gray-800 dark:text-slate-200 rounded-full w-9 h-9 flex items-center justify-center shadow"
+                    className="absolute right-2 top-1/2 -translate-y-1/2 bg-white/80 dark:bg-slate-800 hover:bg-white dark:hover:bg-slate-600 text-gray-800 dark:text-slate-100 rounded-full w-9 h-9 flex items-center justify-center shadow"
                     aria-label="Next image"
                   >
                     ›

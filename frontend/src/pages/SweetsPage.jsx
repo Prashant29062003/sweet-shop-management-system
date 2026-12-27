@@ -320,7 +320,7 @@ const SweetsPage = () => {
                 onClick={() => setCurrentPage(index + 1)}
                 className={`w-10 h-10 rounded-full border ${currentPage === index + 1
                     ? "bg-amber-500 text-white border-amber-500"
-                    : "bg-card text-foreground hover:bg-amber-900/20 dark:text-muted-foreground dark:hover:bg-amber-900/20"
+                    : "bg-card text-foreground hover:bg-amber-900/30 dark:text-slate-400 dark:hover:bg-amber-500/20"
                   }`}
               >
                 {index + 1}

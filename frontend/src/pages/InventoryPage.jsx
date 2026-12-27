@@ -127,18 +127,18 @@ const InventoryPage = () => {
       </div>
 
       {hasAnyEditPermission && (
-        <div className="flex justify-between items-center gap-3 bg-card p-2 px-4 rounded-lg border border-border shadow-sm">
-          <div>
+        <div className="flex items-center justify-between gap-4 bg-card p-2 px-4 rounded-lg border border-border shadow-sm">
+          <div className="flex items-center gap-3">
             <span className="text-sm font-medium text-muted-foreground">Edit Mode</span>
-          <button
-            onClick={() => setIsEditMode(!isEditMode)}
-            className={`relative inline-flex h-6 w-11 items-center rounded-full transition-colors ${
-              isEditMode ? "bg-amber-500" : "bg-secondary dark:bg-slate-800"
-            }`}>
-            <span
-              className={`inline-block h-4 w-4 transform rounded-full bg-card transition-transform ${
-                isEditMode ? "translate-x-6" : "translate-x-1"
-              }`} />
+            <button
+              onClick={() => setIsEditMode(!isEditMode)}
+              className={`relative inline-flex h-6 w-11 items-center rounded-full transition-colors ${
+                isEditMode ? "bg-amber-500" : "bg-secondary dark:bg-slate-800"
+              }`}>
+              <span
+                className={`inline-block h-4 w-4 transform rounded-full bg-card transition-transform ${
+                  isEditMode ? "translate-x-6" : "translate-x-1"
+                }`} />
             </button>
           </div>
 
@@ -147,11 +147,11 @@ const InventoryPage = () => {
               onClick={() => setShowLowStockOnly(!showLowStockOnly)}
               className={`flex items-center gap-2 px-3 py-1.5 rounded-lg border text-sm font-medium transition-all ${
                 showLowStockOnly
-                  ? "bg-red-900/20 border-red-800/50 text-red-400 shadow-sm"
-                  : "bg-card border-border text-muted-foreground hover:bg-secondary"
+                  ? "bg-red-500/10 border-red-400 text-red-600 dark:bg-red-500/20 dark:border-red-500 dark:text-red-400 shadow-sm"
+                  : "bg-card border-border text-muted-foreground hover:bg-slate-100 dark:hover:bg-slate-800/50"
               }`}>
               <span
-                className={showLowStockOnly ? "text-red-400" : "text-muted-foreground"}>
+                className={showLowStockOnly ? "text-red-500 dark:text-red-400" : "text-muted-foreground"}>
                 ⚠️
               </span>
               Low Stock Only ({lowStockCount})
@@ -162,7 +162,7 @@ const InventoryPage = () => {
 
       {error && <Alert variant="error">{error}</Alert>}
 
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
         <Card className="p-4 border-l-4 border-amber-500">
           <p className="text-sm text-muted-foreground uppercase font-bold">
             Total Products
@@ -181,7 +181,7 @@ const InventoryPage = () => {
           <p className="text-sm text-muted-foreground uppercase font-bold">
             Inventory Value
           </p>
-          <p className="text-2xl font-bold text-green-500 dark:text-green-400">
+          <p className="text-2xl font-bold text-emerald-600 dark:text-emerald-400">
             ₹{totalStockValue.toLocaleString("en-IN")}
           </p>
         </Card>
@@ -190,7 +190,7 @@ const InventoryPage = () => {
           <p className="text-sm text-muted-foreground uppercase font-bold">
             Potential Sales Value
           </p>
-          <p className="text-2xl font-bold text-blue-500 dark:text-blue-400">
+          <p className="text-2xl font-bold text-blue-600 dark:text-blue-400">
             ₹{totalStockValue.toLocaleString("en-IN")}
           </p>
           <p className="text-xs text-muted-foreground mt-1">
@@ -202,18 +202,18 @@ const InventoryPage = () => {
       <Card>
         <div className="overflow-x-auto">
           <table className="min-w-full divide-y divide-border">
-            <thead className="bg-secondary dark:bg-slate-800">
+            <thead className="bg-slate-100 dark:bg-slate-800 border-b border-slate-200 dark:border-border">
               <tr>
-                <th className="px-6 py-3 text-left text-xs font-medium text-muted-foreground uppercase tracking-wider">
+                <th className="px-6 py-3 text-left text-xs font-medium text-slate-700 dark:text-slate-300 uppercase tracking-wider">
                   Sweet Name
                 </th>
-                <th className="px-6 py-3 text-left text-xs font-medium text-muted-foreground uppercase tracking-wider">
+                <th className="px-6 py-3 text-left text-xs font-medium text-slate-700 dark:text-slate-300 uppercase tracking-wider">
                   Price
                 </th>
-                <th className="px-6 py-3 text-left text-xs font-medium text-muted-foreground uppercase tracking-wider">
+                <th className="px-6 py-3 text-left text-xs font-medium text-slate-700 dark:text-slate-300 uppercase tracking-wider">
                   Stock
                 </th>
-                <th className="px-6 py-3 text-left text-xs font-medium text-muted-foreground uppercase tracking-wider">
+                <th className="px-6 py-3 text-left text-xs font-medium text-slate-700 dark:text-slate-300 uppercase tracking-wider">
                   Status
                 </th>
                 {isEditMode && (
@@ -227,7 +227,7 @@ const InventoryPage = () => {
               {filteredInventory.map((item) => (
                 <tr
                   key={item._id}
-                  className="hover:bg-secondary dark:hover:bg-slate-800/50 transition-colors"
+                  className="hover:bg-slate-50 dark:hover:bg-slate-800/50 transition-colors"
                 >
                   <td className="px-6 py-4">
                     <div className="text-sm font-medium text-foreground">

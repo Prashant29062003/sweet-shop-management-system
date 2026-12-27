@@ -246,7 +246,7 @@ const AdminUsersPage = () => {
                             <span className={`text-[10px] uppercase font-bold px-2 py-0.5 rounded-full w-fit ${
                               user.isEmailVerified 
                                 ? "bg-green-900/20 text-green-400" 
-                                : "bg-amber-900/20 text-amber-400 animate-pulse"
+                                : "bg-amber-500/20 text-amber-400 animate-pulse"
                             }`}>
                               {user.isEmailVerified ? "Approved" : "Pending Approval"}
                             </span>

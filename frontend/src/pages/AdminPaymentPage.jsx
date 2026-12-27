@@ -25,21 +25,21 @@ const AdminPaymentPage = () => {
       <h2 className="text-2xl font-bold text-foreground">
         Global Payment Records
       </h2>
-      <Badge variant="info">{payments.length} Total Transactions</Badge>
+      <Badge variant="info" className="mb-3">{payments.length} Total Transactions</Badge>
       <Card>
         <div className="overflow-x-auto">
           <table className="min-w-full divide-y divide-border">
-            <thead>
-              <tr className="bg-secondary dark:bg-slate-800 text-xs font-medium text-muted-foreground uppercase">
-                <th className="px-6 py-3 text-left">User</th>
-                <th className="px-6 py-3 text-left">Amount</th>
-                <th className="px-6 py-3 text-left">Date & Time</th>
+            <thead className="bg-slate-100 dark:bg-slate-800 border-b border-slate-200 dark:border-border text-xs font-medium uppercase">
+              <tr>
+                <th className="px-6 py-3 text-left text-slate-700 dark:text-slate-300">User</th>
+                <th className="px-6 py-3 text-left text-slate-700 dark:text-slate-300">Amount</th>
+                <th className="px-6 py-3 text-left text-slate-700 dark:text-slate-300">Date & Time</th>
               </tr>
             </thead>
             <tbody className="bg-card divide-y divide-border">
               {payments.length > 0 ? (
                 payments.map((p) => (
-                  <tr key={p._id}>
+                  <tr key={p._id} className="hover:bg-slate-50 dark:hover:bg-slate-800/50 transition-colors">
                     <td className="px-6 py-4 text-sm">
                       <div className="font-bold text-foreground">
                         {p.user?.username || "Unknown User"}

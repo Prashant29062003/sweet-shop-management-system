@@ -139,7 +139,7 @@ const AdminDashboard = () => {
             </div>
             <Button
               variant="secondary"
-              className="w-full mt-4 text-sm"
+              className="w-full mt-4 text-sm bg-slate-900 text-white hover:bg-slate-800 dark:bg-slate-800 dark:text-slate-100 dark:hover:bg-slate-700"
               onClick={() => navigate(stat.path)}
             >
               Manage {stat.label.split(" ")[1]}
@@ -150,8 +150,8 @@ const AdminDashboard = () => {
 
       <div className="grid grid-cols-1 gap-6 mt-8">
         <Card className="overflow-hidden">
-          <div className="p-4 border-b bg-secondary dark:bg-slate-800 flex justify-between items-center">
-            <h3 className="font-bold text-foreground">
+          <div className="p-4 border-b bg-white text-slate-900 border-b border-slate-200 dark:bg-slate-800 dark:text-white dark:border-slate-700 flex justify-between items-center">
+            <h3 className="font-bold">
               {showAllUsers
                 ? "Complete User Directory"
                 : "Recent User Activity"}
@@ -166,8 +166,8 @@ const AdminDashboard = () => {
           </div>
           <div className="overflow-x-auto">
             <table className="w-full text-left">
-              <thead>
-                <tr className="text-xs uppercase bg-secondary dark:bg-slate-800 text-muted-foreground">
+              <thead className="bg-slate-50 text-slate-600 border-b border-slate-200 dark:bg-slate-900/50 dark:text-slate-400 dark:border-slate-700">
+                <tr className="text-xs uppercase">
                   <th className="p-4">User</th>
                   <th className="p-4">Role</th>
                   <th className="p-4">Total Orders</th>
@@ -178,7 +178,7 @@ const AdminDashboard = () => {
                 {displayedUsers.map((u) => (
                   <tr
                     key={u._id}
-                    className="hover:bg-secondary dark:hover:bg-slate-800/50 transition-colors"
+                    className="hover:bg-slate-50 dark:hover:bg-slate-800/50 transition-colors"
                   >
                     <td className="p-4">
                       <div className="font-medium text-foreground">

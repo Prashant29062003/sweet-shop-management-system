@@ -60,7 +60,7 @@ const Navbar = () => {
           {/* Logo & Desktop Nav */}
           <div className="flex items-center">
             <span className="text-3xl mr-2">🍬</span>
-            <h1 className={`text-xl font-bold mr-8 text-amber-800 dark:text-amber-400`}>
+            <h1 className={`text-xl font-bold mr-8 text-amber-700 dark:text-amber-400`}>
               Sweet Shop
             </h1>
             <div className="hidden md:flex space-x-2">
@@ -84,7 +84,7 @@ const Navbar = () => {
               </div>
             ) : (
               <>
-                <div className="flex flex-col gap-0.5">
+                <div className="flex items-center gap-2">
                   <Badge>{userData.username}</Badge>
                   <Badge variant="info">{String(userData.role || "").toUpperCase()}</Badge>
                 </div>
@@ -95,16 +95,16 @@ const Navbar = () => {
                 <button
                   onClick={toggleTheme}
                   aria-label={theme === "light" ? "Switch to dark mode" : "Switch to light mode"}
-                  className="p-2 rounded-md text-foreground hover:bg-accent hover:text-accent-foreground transition-colors"
+                  className="p-2 rounded-md bg-slate-100 text-slate-700 hover:bg-slate-200 dark:bg-slate-800 dark:text-amber-400 dark:hover:bg-slate-700 transition-colors"
                   title={theme === "light" ? "Dark mode" : "Light mode"}
                 >
                   {theme === "dark" ? (
                     <svg className="h-5 w-5 text-yellow-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
+                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
                     </svg>
                   ) : (
                     <svg className="h-5 w-5 text-amber-500" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />
+                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />
                     </svg>
                   )}
                 </button>
@@ -116,7 +116,7 @@ const Navbar = () => {
           <div className="md:hidden flex items-center">
             <button
               onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-              className="text-foreground hover:bg-accent hover:text-accent-foreground focus:outline-none p-1 rounded-md"
+              className="bg-slate-100 text-slate-700 hover:bg-slate-200 dark:bg-slate-800 dark:text-amber-400 dark:hover:bg-slate-700 focus:outline-none p-1 rounded-md transition-colors"
             >
               <svg
                 className="h-6 w-6"
@@ -147,7 +147,7 @@ const Navbar = () => {
 
       {/* Mobile Sidebar/Menu overlay */}
       {isMobileMenuOpen && (
-        <div className={`md:hidden border-b px-4 pt-2 pb-4 space-y-2 flex flex-col shadow-inner bg-background dark:bg-card dark:border-border`}>
+        <div className={`md:hidden border-b border-border px-4 pt-2 pb-4 space-y-2 flex flex-col shadow-inner bg-white dark:bg-slate-900`}>
           {isGuest ? (
             <>
               <NavLink to="/sweets">Sweets</NavLink>
@@ -164,15 +164,15 @@ const Navbar = () => {
                   <button
                     onClick={toggleTheme}
                     aria-label={theme === "light" ? "Switch to dark mode" : "Switch to light mode"}
-                    className="p-1 rounded-md text-foreground hover:bg-accent hover:text-accent-foreground transition-colors"
+                    className="p-1 rounded-md bg-slate-100 text-slate-700 hover:bg-slate-200 dark:bg-slate-800 dark:text-amber-400 dark:hover:bg-slate-700 transition-colors"
                   >
                     {theme === "dark" ? (
                       <svg className="h-4 w-4 text-yellow-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
+                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
                       </svg>
                     ) : (
                       <svg className="h-4 w-4 text-amber-500" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />
+                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />
                       </svg>
                     )}
                   </button>
